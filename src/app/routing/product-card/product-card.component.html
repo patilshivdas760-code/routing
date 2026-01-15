@@ -1,0 +1,22 @@
+
+
+
+      <div class="card product-card shadow-sm mt-5">
+        <div class="card-header text-center fw-bold">{{productobj.name}}</div>
+        <img
+          [src]="productobj.imageUrl"
+          class="card-img-top product-img mt-3"
+          alt="product image"
+        />
+        <div class="card-body">
+          <p class="card-text">
+           {{productobj.description}}
+          </p>
+          <h5 class="price"> price : {{productobj.price}}</h5>
+        </div>
+        <div class="card-footer text-center d-flex justify-content-between">
+          <button class="btn btn-primary btn-sm me-2">Edit</button>
+          <button class="btn btn-danger btn-sm">Delete</button>
+        </div>
+      </div>
+   

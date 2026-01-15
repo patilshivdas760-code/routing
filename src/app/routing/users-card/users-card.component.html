@@ -1,0 +1,24 @@
+<div class="card h-100">
+  <div class="card-header text-center fw-bold">
+    {{ userobj.firstName }} {{ userobj.lastName }}
+  </div>
+
+  <div class="card-body">
+    <p class="mb-1"><strong>Email:</strong> {{ userobj.email }}</p>
+
+    <p class="mb-1"><strong>Contact:</strong> {{ userobj.contact }}</p>
+
+    <p class="mb-1"><strong>Gender:</strong> {{ userobj.gender }}</p>
+
+    <p class="mb-1"><strong>Role:</strong> {{ userobj.role }}</p>
+
+    <p class="mb-0">
+      <strong>isActive : {{userobj.isActive}}</strong>
+    </p>
+  </div>
+
+  <div class="card-footer text-centerd d-flex justify-content-between">
+    <button class="btn btn-sm btn-primary me-2">View</button>
+    <button class="btn btn-sm btn-warning">Edit</button>
+  </div>
+</div>

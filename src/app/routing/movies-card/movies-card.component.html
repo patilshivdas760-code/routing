@@ -1,0 +1,17 @@
+<mat-card class="example-card mt-3">
+  <mat-card-header>
+    <div mat-card-avatar class="example-header-image"></div>
+    <mat-card-title>{{ movieobj.title }}</mat-card-title>
+    <mat-card-subtitle>{{ movieobj.genre }}</mat-card-subtitle>
+  </mat-card-header>
+  <img mat-card-image [src]="movieobj.posterUrl" alt="Photo of a Shiba Inu" />
+  <mat-card-content>
+    <p>
+      {{ movieobj.description }}
+    </p>
+  </mat-card-content>
+  <mat-card-actions class="d-flex justify-content-between">
+    <button mat-raised-button color="primary">edit</button>
+    <button mat-raised-button color="warn">delete</button>
+  </mat-card-actions>
+</mat-card>
