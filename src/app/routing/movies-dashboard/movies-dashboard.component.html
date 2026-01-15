@@ -1,6 +1,19 @@
-
-<div class="row">
-    <div class="col-md-4" *ngFor ="let movie of moviesarr"  >
-        <app-movies-card [movieobj]="movie" ></app-movies-card>
+<div class="container-fluid mt-2">
+    <div class="row">
+        <div class="col-md-6 offset-3">
+            <app-movies-form
+            (emitAdd)="onAdd($event)"
+            [edit]="editId"
+            (emitUpdate)="onUpdate($event)"
+            ></app-movies-form>
+        </div>
+    </div>
+    <div class="row mt-2">
+        <div class="col-md-3 mb-2" *ngFor="let movie of moviesarr">
+            <app-movies-card 
+            (emitRemove)="onRemove($event)"
+            (emitEdit)="onEdit($event)"
+            [movieobj]="movie"></app-movies-card>
+        </div>
     </div>
 </div>

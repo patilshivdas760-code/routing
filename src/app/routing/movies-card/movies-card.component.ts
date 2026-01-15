@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { Imovie } from 'src/app/model/movies';
 
 @Component({
@@ -8,11 +8,20 @@ import { Imovie } from 'src/app/model/movies';
 })
 export class MoviesCardComponent implements OnInit {
 
- @Input() movieobj ! : Imovie
+  @Output() emitRemove: EventEmitter<string> = new EventEmitter<string>()
+  @Output() emitEdit: EventEmitter<Imovie> = new EventEmitter<Imovie>()
+
+  @Input() movieobj !: Imovie
 
   constructor() { }
 
   ngOnInit(): void {
   }
 
+  onRemove(movieId: string) {
+    this.emitRemove.emit(movieId)
+  }
+  onEdit(movieobj: Imovie) {
+    this.emitEdit.emit(movieobj)
+  }
 }

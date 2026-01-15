@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { IPro } from 'src/app/model/product';
 
 @Component({
@@ -9,11 +9,20 @@ import { IPro } from 'src/app/model/product';
 export class ProductCardComponent implements OnInit {
 
 
-  @Input() productobj! : IPro
+  @Output() emitRemove: EventEmitter<string> = new EventEmitter<string>()
+  @Output() emitEdit: EventEmitter<IPro> = new EventEmitter<IPro>()
+  @Input() productobj!: IPro
 
   constructor() { }
 
   ngOnInit(): void {
+  }
+
+  onRemove(productId: string) {
+    this.emitRemove.emit(productId)
+  }
+  onEdit(productobj: IPro) {
+    this.emitEdit.emit(productobj)
   }
 
 }

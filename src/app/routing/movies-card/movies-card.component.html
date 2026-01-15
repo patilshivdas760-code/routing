@@ -1,17 +1,23 @@
-<mat-card class="example-card mt-3">
-  <mat-card-header>
-    <div mat-card-avatar class="example-header-image"></div>
-    <mat-card-title>{{ movieobj.title }}</mat-card-title>
-    <mat-card-subtitle>{{ movieobj.genre }}</mat-card-subtitle>
-  </mat-card-header>
-  <img mat-card-image [src]="movieobj.posterUrl" alt="Photo of a Shiba Inu" />
-  <mat-card-content>
-    <p>
-      {{ movieobj.description }}
-    </p>
-  </mat-card-content>
-  <mat-card-actions class="d-flex justify-content-between">
-    <button mat-raised-button color="primary">edit</button>
-    <button mat-raised-button color="warn">delete</button>
-  </mat-card-actions>
-</mat-card>
+<div class="movie-card">
+  <img [src]="movieobj.posterUrl" class="movie-img" alt="">
+
+  <div class="movie-header">
+    <h5>{{ movieobj.title }}</h5>
+    <span class="badge" [ngClass]="{
+      'badge-success': movieobj.rating >= 7,
+      'badge-warning': movieobj.rating >= 4 && movieobj.rating < 7,
+      'badge-danger': movieobj.rating < 4
+    }">
+      {{ movieobj.rating }}
+    </span>
+  </div>
+
+  <div class="movie-overlay">
+    <p>{{ movieobj.description }}</p>
+
+    <div class="actions">
+      <button mat-raised-button color="primary" (click)="onEdit(movieobj)">Edit</button>
+      <button mat-raised-button color="warn" (click)="onRemove(movieobj.movieId)">Delete</button>
+    </div>
+  </div>
+</div>

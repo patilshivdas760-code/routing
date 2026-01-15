@@ -25,6 +25,9 @@ import { StudentDashboardComponent } from './routing/student-dashboard/student-d
 import { StudentCardComponent } from './routing/student-card/student-card.component';
 import { UsersCardComponent } from './routing/users-card/users-card.component';
 import { ProductCardComponent } from './routing/product-card/product-card.component';
+import { MoviesFormComponent } from './routing/movies-form/movies-form.component';
+import { FormsModule } from '@angular/forms';
+import { ProductFormComponent } from './routing/product-form/product-form.component';
 
 @NgModule({
   declarations: [
@@ -42,6 +45,8 @@ import { ProductCardComponent } from './routing/product-card/product-card.compon
     StudentCardComponent,
     UsersCardComponent,
     ProductCardComponent,
+    MoviesFormComponent,
+    ProductFormComponent,
   ],
   imports: [
     BrowserModule,
@@ -53,8 +58,9 @@ import { ProductCardComponent } from './routing/product-card/product-card.compon
     MatButtonModule,
     MatDividerModule,
     MatProgressBarModule,
+    FormsModule
   ],
   providers: [],
   bootstrap: [AppComponent],
 })
-export class AppModule {}
+export class AppModule { }

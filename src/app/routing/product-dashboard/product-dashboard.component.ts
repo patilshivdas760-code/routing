@@ -10,11 +10,29 @@ import { IPro } from 'src/app/model/product';
 export class ProductDashboardComponent implements OnInit {
 
 
-  productarr : IPro[] = productdata
+  editId!: IPro
+  productarr: IPro[] = productdata
 
   constructor() { }
 
   ngOnInit(): void {
+  }
+
+  onAdd(product: IPro) {
+    this.productarr.unshift(product)
+  }
+  onRemove(productId: string) {
+    let value = this.productarr.findIndex(p => p.productId === productId)
+    if (value > -1) {
+      this.productarr.splice(value, 1)
+    }
+  }
+  onEdit(product: IPro) {
+    this.editId = product
+  }
+  onUpdate(product: IPro) {
+    let getIndex = this.productarr.findIndex(p => p.productId === product.productId)
+    this.productarr[getIndex] = product
   }
 
 }
